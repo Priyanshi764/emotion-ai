@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Face-API.js Models</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .file-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .status {
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📥 Download Face-API.js Model Files</h1>
+        <div class="info">
+            <strong>Instructions:</strong> Click each button to download the model files. 
+            After downloading, move them to the <code>public/models/</code> directory in your project.
+        </div>
+        
+        <div class="file-item">
+            <div>
+                <strong>tiny_face_detector_model-weights_manifest.json</strong>
+                <div style="font-size: 12px; color: #666;">Required for face detection</div>
+            </div>
+            <div>
+                <button onclick="downloadFile('tiny_face_detector_model-weights_manifest.json', this)">Download</button>
+                <span class="status" id="status-1"></span>
+            </div>
+        </div>
+        
+        <div class="file-item">
+            <div>
+                <strong>tiny_face_detector_model-shard1</strong>
+                <div style="font-size: 12px; color: #666;">~190 KB - Face detection model</div>
+            </div>
+            <div>
+                <button onclick="downloadFile('tiny_face_detector_model-shard1', this)">Download</button>
+                <span class="status" id="status-2"></span>
+            </div>
+        </div>
+        
+        <div class="file-item">
+            <div>
+                <strong>face_expression_model-weights_manifest.json</strong>
+                <div style="font-size: 12px; color: #666;">Required for expression detection</div>
+            </div>
+            <div>
+                <button onclick="downloadFile('face_expression_model-weights_manifest.json', this)">Download</button>
+                <span class="status" id="status-3"></span>
+            </div>
+        </div>
+        
+        <div class="file-item">
+            <div>
+                <strong>face_expression_model-shard1</strong>
+                <div style="font-size: 12px; color: #666;">~1.1 MB - Expression detection model</div>
+            </div>
+            <div>
+                <button onclick="downloadFile('face_expression_model-shard1', this)">Download</button>
+                <span class="status" id="status-4"></span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 5px;">
+            <strong>⚠️ Important:</strong> After downloading all files, make sure to:
+            <ol>
+                <li>Move all 4 files to <code>public/models/</code> directory</li>
+                <li>Verify file sizes (shard1 files should be ~190 KB and ~1.1 MB, not a few KB)</li>
+                <li>Restart your dev server: <code>npm run dev</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const baseUrl = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js-models@master/weights/';
+        
+        async function downloadFile(filename, button) {
+            const statusId = 'status-' + (['tiny_face_detector_model-weights_manifest.json', 
+                                          'tiny_face_detector_model-shard1',
+                                          'face_expression_model-weights_manifest.json',
+                                          'face_expression_model-shard1'].indexOf(filename) + 1);
+            const statusEl = document.getElementById(statusId);
+            
+            try {
+                button.disabled = true;
+                button.textContent = 'Downloading...';
+                statusEl.textContent = '';
+                
+                const url = baseUrl + filename;
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const blob = await response.blob();
+                const downloadUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(downloadUrl);
+                
+                statusEl.textContent = '✓ Downloaded';
+                statusEl.className = 'status success';
+                button.textContent = 'Download';
+                button.disabled = false;
+            } catch (error) {
+                console.error('Download error:', error);
+                statusEl.textContent = '✗ Error: ' + error.message;
+                statusEl.className = 'status error';
+                button.textContent = 'Retry';
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
+

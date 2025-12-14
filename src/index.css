@@ -1,0 +1,92 @@
+/* ========== Base (dark) ========== */
+:root{
+  --bg-1: #070316;
+  --bg-2: #0b0720;
+  --muted: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.06);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: var(--font-sans);
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(12,6,40,0.45), transparent 10%),
+              radial-gradient(900px 400px at 90% 90%, rgba(9,3,30,0.35), transparent 12%),
+              linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #eef2ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ========== Neon blobs ========== */
+.neon-blob-1 {
+  background: radial-gradient(circle at 30% 30%, #6d28d9, transparent 35%),
+              radial-gradient(circle at 70% 70%, #00d1ff, transparent 30%);
+  mix-blend-mode: screen;
+}
+.neon-blob-2 {
+  background: radial-gradient(circle at 20% 30%, #ff4d6d, transparent 28%),
+              radial-gradient(circle at 80% 80%, #c084fc, transparent 35%);
+  mix-blend-mode: screen;
+}
+.neon-blob-3 {
+  background: radial-gradient(circle at 50% 50%, #7c3aed, transparent 30%),
+              radial-gradient(circle at 70% 20%, #00ffd5, transparent 22%);
+  mix-blend-mode: screen;
+}
+
+/* ========== Glass card ========== */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition: transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+}
+
+/* ========== Shadows & neon ========== */
+.shadow-neon {
+  box-shadow: 0 10px 30px rgba(8,6,30,0.7), 0 0 24px rgba(91,70,255,0.12);
+}
+button:disabled { opacity: .5; cursor: not-allowed }
+
+/* ========== Headings animation ========== */
+@keyframes heading-breathe {
+  0% { transform: translateY(0) scale(1) }
+  50% { transform: translateY(-4px) scale(1.02) }
+  100% { transform: translateY(0) scale(1) }
+}
+.animate-heading { animation: heading-breathe 6s ease-in-out infinite; }
+
+/* ========== Mood pop animation ========== */
+@keyframes mood-pop {
+  0% { transform: translateY(8px) scale(.96); opacity: 0 }
+  60% { transform: translateY(-6px) scale(1.03); opacity: 1 }
+  100% { transform: translateY(0) scale(1); opacity: 1 }
+}
+.animate-mood-pop { animation: mood-pop 0.6s cubic-bezier(.16,1,.3,1) both; }
+
+/* ========== Pulse / float ========== */
+@keyframes floaty {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-8px) }
+  100% { transform: translateY(0) }
+}
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+
+/* ========== Small utilities ========== */
+.text-muted { color: rgba(255,255,255,0.65) }
+.rounded-2xl { border-radius: 16px }
+
+/* ========== Responsive tweaks ========== */
+@media (max-width: 768px){
+  .animate-heading { animation-duration: 8s }
+  .glass-card { padding: 14px }
+}
+
+/* ========== subtle focus ring for accessibility ========== */
+:focus { outline: none; box-shadow: 0 0 0 4px rgba(99,102,241,0.08) }
